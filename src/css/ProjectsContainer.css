@@ -1,12 +1,20 @@
-.Projects-container {
-    display: flex;
-    flex-direction: row;
-    margin-left: 16px;
-    margin-right: 16px;
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-xl);
+  max-width: var(--max-width);
+  margin-inline: auto;
+  margin-bottom: var(--space-xl);
+  padding-inline: var(--space-xl);
+  width: 100%;
+  box-sizing: border-box;
 }
 
-@media only screen and (max-width: 800px) {
-    .Projects-container {
-        flex-direction: column;
-    }
+@media (max-width: 768px) {
+  .projects-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    padding-inline: var(--space-md);
+  }
 }

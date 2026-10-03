@@ -1,97 +1,133 @@
-import React, { Component } from 'react'
-import './../css/ImageCarousel.css';
-import './../css/carousel.css';
+import React, { useRef, useEffect, useState } from 'react';
+import '../css/ImageCarousel.css';
 
-// A container for image carousel
-export default class ImageCarousel extends Component {
+const ImageCarousel = ({ images, removeCarousel }) => {
+  const dialogRef = useRef(null);
+  const scrollRef = useRef(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-    constructor(props) {
-        super(props);
-
-        // The states that contain items
-        this.state = {
-            carouselItems: [],
-            indicatorItems: [],
-        };
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) {
+      // Save scroll position before showModal — it auto-focuses and can cause a scroll jump
+      const scrollX = window.scrollX;
+      const scrollY = window.scrollY;
+      dialog.showModal();
+      // Restore scroll position
+      window.scrollTo(scrollX, scrollY);
     }
+  }, []);
 
-    // Render this component
-    render() {
-        return (
-            <div id="myModal" className="modal">
+  const handleClose = () => {
+    if (dialogRef.current) {
+      dialogRef.current.close();
+    }
+    if (removeCarousel) {
+      removeCarousel();
+    }
+  };
 
-                { /* Modal content */}
-                <div className="modal-content">
-                    <span className="close">&times;</span>
+  const handleBackdropClick = (e) => {
+    if (e.target === dialogRef.current) {
+      handleClose();
+    }
+  };
 
-                    <div id="carouselImageIndicators" className="carousel carousel-dark slide" data-bs-ride="carousel">
-                        <div className="carousel-indicators">
-                            {this.state.indicatorItems}
-                        </div>
-                        <div className="carousel-inner">
-                            {this.state.carouselItems}
-                        </div>
-                        <button className="carousel-control-prev" type="button" data-bs-target="#carouselImageIndicators" data-bs-slide="prev">
-                            <span className="carousel-control-prev-icon" aria-hidden="true"></span>
-                        </button>
-                        <button className="carousel-control-next" type="button" data-bs-target="#carouselImageIndicators" data-bs-slide="next">
-                            <span className="carousel-control-next-icon" aria-hidden="true"></span>
-                        </button>
-                    </div>
-                </div>
+  const scrollTo = (index) => {
+    if (scrollRef.current) {
+      const containerWidth = scrollRef.current.clientWidth;
+      scrollRef.current.scrollTo({
+        left: index * containerWidth,
+        behavior: 'smooth'
+      });
+      setCurrentIndex(index);
+    }
+  };
 
+  const handlePrev = (e) => {
+    e.stopPropagation();
+    const newIndex = Math.max(0, currentIndex - 1);
+    scrollTo(newIndex);
+  };
+
+  const handleNext = (e) => {
+    e.stopPropagation();
+    const newIndex = Math.min(images.length - 1, currentIndex + 1);
+    scrollTo(newIndex);
+  };
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      const scrollPosition = scrollRef.current.scrollLeft;
+      const containerWidth = scrollRef.current.clientWidth;
+      const index = Math.round(scrollPosition / containerWidth);
+      if (index !== currentIndex) {
+        setCurrentIndex(index);
+      }
+    }
+  };
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="carousel-dialog"
+      onClick={handleBackdropClick}
+      onClose={handleClose}
+    >
+      <div className="carousel-container">
+        <button className="carousel-close" onClick={handleClose} aria-label="Close modal">
+          &times;
+        </button>
+
+        {images.length > 1 && (
+          <button 
+            className="carousel-nav carousel-prev" 
+            onClick={handlePrev}
+            disabled={currentIndex === 0}
+            aria-label="Previous image"
+          >
+            &#10094;
+          </button>
+        )}
+
+        <div 
+          className="carousel-images" 
+          ref={scrollRef}
+          onScroll={handleScroll}
+        >
+          {images.map((imgSrc, index) => (
+            <div key={index} className="carousel-image-wrapper">
+              <img src={imgSrc} alt={`Screenshot ${index + 1}`} className="carousel-image" />
             </div>
-        )
-    }
+          ))}
+        </div>
 
-    componentDidMount() {
-        let tempCarousel = [];
-        let tempIndicators = [];
+        {images.length > 1 && (
+          <button 
+            className="carousel-nav carousel-next" 
+            onClick={handleNext}
+            disabled={currentIndex === images.length - 1}
+            aria-label="Next image"
+          >
+            &#10095;
+          </button>
+        )}
 
-        if (this.props.images !== undefined && this.props.images.length > 0) {
-            // Add the first image as active
-            tempCarousel.push(<div className="carousel-item active">
-                <img src={this.props.images[0]} className="d-block w-100" alt="..." />
-            </div>);
+        {images.length > 1 && (
+          <div className="carousel-dots">
+            {images.map((_, index) => (
+              <button
+                key={index}
+                className={`carousel-dot ${index === currentIndex ? 'active' : ''}`}
+                onClick={(e) => { e.stopPropagation(); scrollTo(index); }}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </dialog>
+  );
+};
 
-            // Add remaining carousel image items
-            for (let i = 1; i < this.props.images.length; i++) {
-                tempCarousel.push(<div className="carousel-item">
-                    <img src={this.props.images[i]} className="d-block w-100" alt="..." />
-                </div>);
-            }
-
-            // Add the first indicator as active
-            tempIndicators.push(<button type="button" data-bs-target="#carouselImageIndicators" data-bs-slide-to="0" className="active" aria-current="true" aria-label="Slide 1"></button>);
-
-            // Add remaining indicator items
-            for (let i = 1; i < this.props.images.length; i++) {
-                let indicator = <button type="button" data-bs-target="#carouselImageIndicators" data-bs-slide-to={i} aria-label={"Slide " + (i + 1)}></button>;
-                tempIndicators.push(indicator);
-            }
-        }
-
-        this.setState({
-            carouselItems: tempCarousel,
-            indicatorItems: tempIndicators
-        });
-
-        // Get the modal
-        var modal = document.getElementById("myModal");
-
-        // Get the <span> element that closes the modal
-        var span = document.getElementsByClassName("close")[0];
-
-        // When the user clicks on <span> (x), close the modal
-        span.onclick = () => {
-            this.props.removeCarousel();
-        }
-
-        // When the user clicks anywhere outside of the modal, close it
-        window.onclick = (event) => {
-            if (event.target == modal) {
-                this.props.removeCarousel();
-            }
-        }
-    }
-}
+export default ImageCarousel;

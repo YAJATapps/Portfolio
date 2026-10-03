@@ -1,11 +1,20 @@
 .About-box {
-    display: flex;
-    justify-content: space-between;
-    margin-left: 24px;
-    margin-right: 24px;
+    padding: var(--space-md) 0;
 }
 
 .About-text {
-    font-size: 16pt;
-    font-weight: normal;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--color-text);
+}
+
+.About-text a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.About-text a:hover {
+    text-decoration: underline;
+    color: var(--color-primary-hover);
 }

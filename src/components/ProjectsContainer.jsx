@@ -1,17 +1,12 @@
-import React, { Component } from 'react'
-import './../css/ProjectsContainer.css';
+import React from 'react';
+import '../css/ProjectsContainer.css';
 
-// A container for project boxes
-export default class ProjectsContainer extends Component {
+const ProjectsContainer = ({ children }) => {
+  return (
+    <div className="projects-container animate-on-scroll">
+      {children}
+    </div>
+  );
+};
 
-    // Render this component
-    render() {
-        return (
-            <div
-                className='Projects-container'>
-                {this.props.children}
-            </div>
-        )
-    }
-
-}
+export default ProjectsContainer;

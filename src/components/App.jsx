@@ -16,7 +16,7 @@ import weatherBanner from './../img/weather-banner.png';
 import reminderBanner from './../img/reminder-banner.png';
 import newsBanner from './../img/news-banner.png';
 import ticTacToeBanner from './../img/tictactoe-banner.png';
-import EducationBox from './EductionBox';
+import EducationBox from './EducationBox';
 import SkillsBox from './SkillsBox';
 import ColorBox from './ColorBox';
 
@@ -33,7 +33,7 @@ function App() {
         <AboutBox />
       </SectionBox>
 
-      <ColorBox boxColor='#f2f2f5'>
+      <ColorBox boxColor='var(--color-bg-alt)'>
         <SectionTitle sectionName='Education' id='EducationScroll' />
         <SectionBox>
           <EducationBox />
@@ -42,7 +42,7 @@ function App() {
 
       <SectionTitle sectionName='Projects' id='ProjectsScroll' />
       <ProjectsContainer>
-        <ProjectBox projectName='Pear Launcher' projectDescription='Android Launcher App.' projectBanner={pearBanner} bannerAlt='Pear Launcher banner logo' buttons={{ website: 'https://pearlauncher.github.io/about.html', playstore: 'https://play.google.com/store/apps/details?id=com.pearlauncher.pearlauncher' }} />
+        <ProjectBox projectName='Pear Launcher' projectDescription='Android Launcher App.' projectBanner={pearBanner} bannerAlt='Pear Launcher banner logo' buttons={{ website: 'https://pearlauncher.com/about.html', playstore: 'https://play.google.com/store/apps/details?id=com.pearlauncher.pearlauncher' }} />
         <ProjectBox
           projectName='Android Bring-Up Lab'
           projectDescription='Open source Android platform work for Arduino Uno Q and Orange Pi Zero 2W / 3, including device trees, kernels, vendor configuration, drivers, and reproducible build manifests.'
@@ -127,13 +127,12 @@ function App() {
           }} />
       </ProjectsContainer>
 
-      <ColorBox boxColor='#f2f2f5'>
+      <ColorBox boxColor='var(--color-bg-alt)'>
         <SectionTitle sectionName='Skills' id='SkillsScroll' />
         <SectionBox>
           <SkillsBox />
         </SectionBox>
       </ColorBox>
-      <br />
 
       <Footer />
     </>

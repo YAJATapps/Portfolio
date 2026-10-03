@@ -1,23 +1,30 @@
 .Section-title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 32px;
+    margin-top: var(--space-4xl);
+    margin-bottom: var(--space-2xl);
+    text-align: center;
 }
 
-.Section-h1 {
-    font-weight: 300;
-    display: inline-block;
-    padding-bottom: 5px;
+.Section-h2 {
+    font-weight: 600;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--color-text);
     position: relative;
+    display: inline-block;
 }
 
-.Section-h1:before {
-    content: "";
-    position: absolute;
-    width: 50%;
-    height: 1px;
-    bottom: 0;
-    left: 25%;
-    border-bottom: 1px solid #0066ff;
+.Section-h2::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 3px;
+    background: var(--color-primary);
+    margin: var(--space-sm) auto 0;
+    border-radius: var(--radius-full);
+}
+
+@media (max-width: 768px) {
+    .Section-title {
+        margin-top: var(--space-2xl);
+        margin-bottom: var(--space-lg);
+    }
 }

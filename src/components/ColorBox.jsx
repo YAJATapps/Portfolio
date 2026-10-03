@@ -1,15 +1,13 @@
-import React, { Component } from 'react'
+import React from 'react';
+import '../css/ColorBox.css';
 
-// A box to hold other items. It has a background color.
-export default class ColorBox extends Component {
+// A box to hold other items with a background color and generous padding.
+const ColorBox = ({ boxColor, children }) => {
+    return (
+        <section className="color-box" style={{ backgroundColor: boxColor }}>
+            {children}
+        </section>
+    );
+};
 
-    // Render this component
-    render() {
-        return (
-            <div style={{ backgroundColor: this.props.boxColor }}>
-                {this.props.children}
-                <br />
-            </div>
-        )
-    }
-}
+export default ColorBox;

@@ -1,108 +1,77 @@
-import React, { Component } from 'react'
-import './../css/ProjectBox.css';
+import React, { useState } from 'react';
 import ImageCarousel from './ImageCarousel';
+import '../css/ProjectBox.css';
 
-// A project box that contains project image, description and link buttons
-export default class ProjectBox extends Component {
+const ProjectBox = ({
+  projectName,
+  projectDescription,
+  projectBanner,
+  bannerAlt,
+  bannerClassName,
+  buttons,
+  customHosted,
+  hosted,
+}) => {
+  const [showCarousel, setShowCarousel] = useState(false);
 
-    constructor(props) {
-        super(props);
+  const handleOpenCarousel = (e) => {
+    e.preventDefault();
+    setShowCarousel(true);
+  };
 
-        // The state that contain modalItem
-        this.state = {
-            modalItem: 0
-        };
+  const handleCloseCarousel = () => {
+    setShowCarousel(false);
+  };
 
-        this.handleClick = this.handleClick.bind(this);
-        this.removeCarousel = this.removeCarousel.bind(this);
-    }
+  return (
+    <div className="project-card">
+      <div className={`project-banner-container ${bannerClassName || ''}`}>
+        <img
+          src={projectBanner}
+          alt={bannerAlt || projectName}
+          className="project-banner"
+        />
+      </div>
+      
+      <div className="project-content">
+        <h3 className="project-title">{projectName}</h3>
+        <p className="project-description">
+          {projectDescription}
+          {customHosted && !hosted && ' No longer hosted, see screenshots or compile from source.'}
+        </p>
+        
+        <div className="project-buttons">
+          {buttons?.playstore && (
+            <a href={buttons.playstore} target="_blank" rel="noopener noreferrer" className="project-link">
+              Play Store
+            </a>
+          )}
 
-    // Render this component
-    render() {
-        return (
-            <div
-                className='Project-box'>
-                {this.props.projectBanner &&
-                    <img
-                        src={this.props.projectBanner}
-                        className={`App-logo ${this.props.bannerClassName || ''}`}
-                        alt={this.props.bannerAlt} />
-                }
+          {buttons?.website && (!customHosted || hosted) && (
+            <a href={buttons.website} target="_blank" rel="noopener noreferrer" className="project-link">
+              Website
+            </a>
+          )}
 
-                <h1>
-                    {this.props.projectName}
-                    <br></br>
-                </h1>
-                <h3 className='Project-description'>
-                    {this.props.projectDescription}
-                    {this.props.customHosted && !this.props.hosted && ' No longer hosted, see screenshots or compile from source.'}
-                </h3>
+          {buttons?.images && buttons.images.length > 0 && (
+            <button onClick={handleOpenCarousel} className="project-link project-link-button">
+              Screenshots
+            </button>
+          )}
 
-                <div
-                    className='Buttons-row'>
+          {buttons?.github && (
+            <a href={buttons.github} target="_blank" rel="noopener noreferrer" className="project-link">
+              GitHub
+            </a>
+          )}
+        </div>
+      </div>
 
-                    {
-                        this.props.buttons !== undefined && this.props.buttons.hasOwnProperty('playstore') &&
-                        <a
-                            className="App-link"
-                            href={this.props.buttons.playstore}
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Play Store
-                        </a>
-                    }
-                    {
-                        this.props.buttons !== undefined && this.props.buttons.hasOwnProperty('website') && (!this.props.customHosted || this.props.hosted) &&
-                        <a
-                            className="App-link"
-                            href={this.props.buttons.website}
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Website
-                        </a>
-                    }
-                    {
-                        this.props.buttons !== undefined && this.props.buttons.hasOwnProperty('images') &&
-                        <a
-                            className="App-link"
-                            onClick={this.handleClick}>
-                            Screenshots
-                        </a>
-                    }
-                    {
-                        this.state.modalItem != 0 &&
-                        <ImageCarousel images={this.props.buttons.images} removeCarousel={this.removeCarousel} />
-                    }
-                    {
-                        this.props.buttons !== undefined && this.props.buttons.hasOwnProperty('github') &&
-                        <a
-                            className="App-link"
-                            href={this.props.buttons.github}
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Github
-                        </a>
-                    }
+      {showCarousel && buttons?.images && (
+        <ImageCarousel images={buttons.images} removeCarousel={handleCloseCarousel} />
+      )}
+    </div>
+  );
+};
 
-                </div>
-            </div>
-        )
-    }
-
-    handleClick() {
-        this.setState({
-            modalItem: 1
-        });
-
-        setTimeout(() => {
-            document.getElementById("myModal").style.display = "block";
-        }, "500");
-    }
-
-    removeCarousel() {
-        this.setState({
-            modalItem: 0
-        });
-    }
-
-}
+export default ProjectBox;

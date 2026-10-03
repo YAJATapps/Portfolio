@@ -1,16 +1,13 @@
-import React, { Component } from 'react'
-import './../css/SectionBox.css';
+import React from 'react';
+import '../css/SectionBox.css';
 
 // A box the items of section. It has shadow outline.
-export default class SectionBox extends Component {
+const SectionBox = ({ children }) => {
+    return (
+        <div className="Section-box animate-on-scroll">
+            {children}
+        </div>
+    );
+};
 
-    // Render this component
-    render() {
-        return (
-            <div
-                className='Section-box'>
-                {this.props.children}
-            </div>
-        )
-    }
-}
+export default SectionBox;

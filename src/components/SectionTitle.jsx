@@ -1,19 +1,15 @@
-import React, { Component } from 'react'
-import './../css/SectionTitle.css';
+import React from 'react';
+import '../css/SectionTitle.css';
 
 // A title for the section
-export default class SectionTitle extends Component {
+const SectionTitle = ({ sectionName, id }) => {
+    return (
+        <div className="Section-title animate-on-scroll" id={id}>
+            <h2 className="Section-h2">
+                {sectionName}
+            </h2>
+        </div>
+    );
+};
 
-    // Render this component
-    render() {
-        return (
-            <div
-                className='Section-title' id={this.props.id}>
-                <h1
-                    className='Section-h1'>
-                    {this.props.sectionName}
-                </h1>
-            </div>
-        )
-    }
-}
+export default SectionTitle;

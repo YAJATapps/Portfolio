@@ -1,0 +1,25 @@
+.color-box {
+  padding-block: var(--space-3xl);
+  margin-block: var(--space-3xl);
+  width: 100%;
+}
+
+.color-box .Section-title {
+  margin-top: 0;
+  margin-bottom: var(--space-xl);
+}
+
+.color-box .Section-box {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .color-box {
+    padding-block: var(--space-2xl);
+    margin-block: var(--space-2xl);
+  }
+
+  .color-box .Section-title {
+    margin-bottom: var(--space-md);
+  }
+}
