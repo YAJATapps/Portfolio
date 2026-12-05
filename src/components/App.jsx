@@ -97,7 +97,7 @@ function App() {
               'https://github.com/YAJATapps/Messenger/raw/main/screenshots/4.png',
               'https://github.com/YAJATapps/Messenger/raw/main/screenshots/5.png']
           }} />
-        <ProjectBox projectName='Weather Site' projectDescription='A react app that uses open weather map API.' projectBanner={weatherSite} bannerAlt='Weather site banner logo' buttons={{ website: 'https://weathersite.yajatkumar.com', github: 'https://github.com/YAJATapps/WeatherSite' }} />
+        <ProjectBox projectName='Weather Site' projectDescription='A react app that uses open weather map API.' projectBanner={weatherSite} bannerAlt='Weather site banner logo' buttons={{ github: 'https://github.com/YAJATapps/WeatherSite' }} />
       </ProjectsContainer>
 
       <ProjectsContainer>
